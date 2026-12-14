@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b16" />
+    <meta name="description" content="Portofolio Muhammad Fahmi Ahza Mahadir, pelajar Rekayasa Perangkat Lunak dengan semangat kreatif." />
+    <title>Portofolio Fahmi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="peace-background" aria-hidden="true">
+      <span class="peace-symbol">☮</span>
+      <span class="peace-symbol">☮</span>
+      <span class="peace-symbol">☮</span>
+      <span class="peace-symbol">☮</span>
+      <span class="peace-symbol">❤️💛💚</span>
+    </div>
+
+    <header>
+      <nav aria-label="Navigasi utama">
+        <a class="logo" href="#home" aria-label="Fahmi, kembali ke beranda">Portofolio<span>Fahmi</span></a>
+
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#project">Project</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="home" class="home">
+      <div class="home-img">
+        <div class="profile">
+          <img src="fahmi.jpeg" alt="Foto Muhammad Fahmi" />
+        </div>
+        <h3 class="profile-name">Muhammad Fahmi Ahza Mahadir</h3>
+      </div>
+
+      <div class="home-text">
+        <p class="eyebrow">Good vibes · Big dreams</p>
+        <h1>Halo , saya <span>Fahmi</span></h1>
+        <p class="profile-role">Siswa SMKN 5 Malang</p>
+        <p>Saya adalah seorang pelajar Rekayasa Perangkat Lunak yang memiliki minat dalam dunia teknologi, desain, dan pemrograman.</p>
+        <a href="#about" class="btn">Tentang Saya</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <p class="section-kicker">Sedikit cerita</p>
+      <h2>About Me</h2>
+      <p>
+        Perkenalkan, nama saya Fahmi. Saya merupakan pelajar jurusan Rekayasa Perangkat Lunak (RPL). Saya tertarik mempelajari teknologi, terutama dalam bidang pembuatan website dan aplikasi. Saya senang mencoba hal baru, mengembangkan
+        kemampuan, serta belajar dari setiap pengalaman and still yomann.
+      </p>
+    </section>
+
+    <section id="project" class="project">
+      <p class="section-kicker">Yang sedang saya bangun</p>
+      <h2>My Projects</h2>
+
+      <div class="project-container">
+        <div class="project-box">
+          <img class="project-image" src="fahmi2.jpeg" alt="Tampilan website informasi Pantai Modangan" />
+          <h3>Website Pantai Modangan</h3>
+          <p>Website informasi wisata Pantai Modangan di Malang.</p>
+        </div>
+
+        <div class="project-box">
+          <img class="project-image" src="fahmi3.png" alt="Tampilan aplikasi KantinKita" />
+          <h3>Aplikasi KantinKita</h3>
+          <p>Aplikasi pemesanan makanan dan minuman untuk kantin sekolah.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <p class="section-kicker">Let's connect</p>
+      <h2>Contact Me</h2>
+      <p>Terima kasih sudah mengunjungi portofolio saya.</p>
+      <form class="contact-form">
+        <label for="contact-name">Nama kamu</label>
+        <input id="contact-name" name="name" type="text" placeholder="Masukkan nama kamu" />
+
+        <label for="contact-email">Email kamu</label>
+        <input id="contact-email" name="email" type="email" placeholder="nama@email.com" />
+
+        <label for="contact-note">Catatan</label>
+        <textarea id="contact-note" name="note" rows="5" placeholder="Tulis pesan kamu di sini"></textarea>
+
+        <button class="btn contact-submit" type="button">Kirim Pesan</button>
+      </form>
+      <div class="social-links">
+        <a class="btn social-btn" href="https://www.instagram.com/famaiipunk_/" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Fahmi">Instagram ↗</a>
+        <a class="btn social-btn" href="https://www.tiktok.com/@fahmaaii" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi TikTok Fahmi">TikTok ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Muhammad Fahmi ahza mahadir</p>
+    </footer>
+    <script>
+      const home = document.querySelector(".home");
+      const profile = document.querySelector(".profile");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if (home && profile && !reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+        home.addEventListener("pointermove", (event) => {
+          const homeBounds = home.getBoundingClientRect();
+          const profileBounds = profile.getBoundingClientRect();
+          const x = (event.clientX - profileBounds.left) / profileBounds.width;
+          const y = (event.clientY - profileBounds.top) / profileBounds.height;
+
+          home.style.setProperty("--spot-x", `${event.clientX - homeBounds.left}px`);
+          home.style.setProperty("--spot-y", `${event.clientY - homeBounds.top}px`);
+
+          if (x >= 0 && x <= 1 && y >= 0 && y <= 1) {
+            profile.style.setProperty("--rotate-y", `${(x - 0.5) * 14}deg`);
+            profile.style.setProperty("--rotate-x", `${(0.5 - y) * 14}deg`);
+          }
+        });
+
+        home.addEventListener("pointerleave", () => {
+          profile.style.setProperty("--rotate-x", "0deg");
+          profile.style.setProperty("--rotate-y", "0deg");
+        });
+      }
+    </script>
+  </body>
+</html>
